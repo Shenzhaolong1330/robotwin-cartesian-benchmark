@@ -1,0 +1,100 @@
+"""Original RoboTwin expert replay helpers, consumed as source by install.py."""
+from __future__ import annotations
+
+
+class CachedReplayReference:
+    def grasp_actor(
+        self,
+        actor: Actor,
+        arm_tag: ArmTag,
+        pre_grasp_dis=0.1,
+        grasp_dis=0,
+        gripper_pos=0.0,
+        contact_point_id: list | float = None,
+    ):
+        if not self.plan_success:
+            return None, []
+        if self.need_plan == False:
+            if pre_grasp_dis == grasp_dis:
+                return arm_tag, [
+                    Action(arm_tag, "move", target_pose=[0, 0, 0, 0, 0, 0, 0]),
+                    Action(arm_tag, "close", target_gripper_pos=gripper_pos),
+                ]
+            else:
+                return arm_tag, [
+                    Action(arm_tag, "move", target_pose=[0, 0, 0, 0, 0, 0, 0]),
+                    Action(
+                        arm_tag,
+                        "move",
+                        target_pose=[0, 0, 0, 0, 0, 0, 0],
+                        constraint_pose=[1, 1, 1, 0, 0, 0],
+                    ),
+                    Action(arm_tag, "close", target_gripper_pos=gripper_pos),
+                ]
+
+        pre_grasp_pose, grasp_pose = self.choose_grasp_pose(
+            actor,
+            arm_tag=arm_tag,
+            pre_dis=pre_grasp_dis,
+            target_dis=grasp_dis,
+            contact_point_id=contact_point_id,
+        )
+        if pre_grasp_pose == grasp_pose:
+            return arm_tag, [
+                Action(arm_tag, "move", target_pose=pre_grasp_pose),
+                Action(arm_tag, "close", target_gripper_pos=gripper_pos),
+            ]
+        else:
+            return arm_tag, [
+                Action(arm_tag, "move", target_pose=pre_grasp_pose),
+                Action(
+                    arm_tag,
+                    "move",
+                    target_pose=grasp_pose,
+                    constraint_pose=[1, 1, 1, 0, 0, 0],
+                ),
+                Action(arm_tag, "close", target_gripper_pos=gripper_pos),
+            ]
+
+    def place_actor(
+        self,
+        actor: Actor,
+        arm_tag: ArmTag,
+        target_pose: list | np.ndarray,
+        functional_point_id: int = None,
+        pre_dis: float = 0.1,
+        dis: float = 0.02,
+        is_open: bool = True,
+        **args,
+    ):
+        if not self.plan_success:
+            return None, []
+        if self.need_plan:
+            place_pre_pose = self.get_place_pose(
+                actor,
+                arm_tag,
+                target_pose,
+                functional_point_id=functional_point_id,
+                pre_dis=pre_dis,
+                **args,
+            )
+            place_pose = self.get_place_pose(
+                actor,
+                arm_tag,
+                target_pose,
+                functional_point_id=functional_point_id,
+                pre_dis=dis,
+                **args,
+            )
+        else:
+            place_pre_pose = [0, 0, 0, 0, 0, 0, 0]
+            place_pose = [0, 0, 0, 0, 0, 0, 0]
+
+        actions = [
+            Action(arm_tag, "move", target_pose=place_pre_pose),
+            Action(arm_tag, "move", target_pose=place_pose),
+        ]
+        if is_open:
+            actions.append(Action(arm_tag, "open", target_gripper_pos=1.0))
+        return arm_tag, actions
+

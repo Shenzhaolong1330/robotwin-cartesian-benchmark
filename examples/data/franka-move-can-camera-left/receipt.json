@@ -1,0 +1,21 @@
+{
+  "task": "move_can_pot",
+  "seed": 1930000030,
+  "instruction": "Move the can beside the pot.",
+  "stages": {
+    "expert_plan": true,
+    "recorded_expert": true,
+    "corrective": true,
+    "executed_replay": true
+  },
+  "raw_frames": 167,
+  "corrective_frames": 148,
+  "replay_steps": 148,
+  "status": "accepted",
+  "configuration": "franka-move-can-camera-left",
+  "config_sha256": "6c410c4d053edf5b7843aad71423df863f2244caf99071422b3033bbb0af61a4",
+  "raw_episode": "raw/targets.hdf5",
+  "raw_sha256": "fd51254cae4a725f0bf76cebcff0b4199c3177789dd657f6c0fdb05f4cbfcef0",
+  "episode": "episode.hdf5",
+  "sha256": "1d93e9971e1d6b26321afbd42d7a0db2378f545dee92a252b5910f2d5c70cbfc"
+}

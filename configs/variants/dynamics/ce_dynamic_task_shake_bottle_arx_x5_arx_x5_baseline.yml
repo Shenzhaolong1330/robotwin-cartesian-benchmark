@@ -1,0 +1,57 @@
+render_freq: 0
+episode_num: 50
+use_seed: false
+save_freq: 8
+embodiment:
+- ARX-X5
+- ARX-X5
+- 0.6
+language_num: 100
+domain_randomization:
+  random_background: false
+  cluttered_table: false
+  clean_background_rate: 1
+  random_head_camera_dis: 0
+  random_table_height: 0
+  random_light: false
+  crazy_random_light_rate: 0
+camera:
+  head_camera_type: D435
+  wrist_camera_type: D435
+  collect_head_camera: true
+  collect_wrist_camera: true
+data_type:
+  rgb: true
+  third_view: false
+  depth: false
+  pointcloud: false
+  observer: false
+  endpose: true
+  qpos: true
+  mesh_segmentation: false
+  actor_segmentation: false
+pcd_down_sample_num: 1024
+pcd_crop: true
+save_path: ./data/robotwin_benchmark
+clear_cache_freq: 5
+collect_data: true
+eval_video_log: false
+factor_config_id: ce_dynamic_task_shake_bottle_arx_x5_arx_x5_baseline
+factor_split: train
+factor_family: baseline
+factor_overrides:
+  physics_hz: 240.0
+  control_hz: 30.0
+  requested_control_hz: 30.0
+  realized_control_hz: 30.0
+  ee_servo_steps: 8
+  control_dt_s: 0.03333333333333333
+  delay_seconds: 0.0
+  control_delay_steps: 0
+  realized_delay_seconds: 0.0
+  smoothing_tau_s: 0.0
+  action_smoothing_alpha: 1.0
+  controller_gain_scale: 1.0
+  action_scale: 1.0
+  record_timestamps: true
+campaign_type: successful_task_under_dynamic_variation

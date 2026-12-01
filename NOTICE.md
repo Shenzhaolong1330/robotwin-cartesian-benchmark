@@ -1,0 +1,9 @@
+# Attribution and licenses
+
+- The [MIT License](LICENSE) applies to the contributors’ original software and documentation in this repository.
+- [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) supplies the simulator, task definitions and robotics integration conventions. The RoboTwin-derived servo hooks, camera patch and cached expert replay methods retain the [upstream MIT notice](licenses/RoboTwin-MIT.txt).
+- The GR00T-compatible state/action adapter, environment factors, model transport and associated evaluation logic incorporate or adapt components from an Apache-2.0 codebase. Their upstream portions retain the [Apache License 2.0](licenses/GR00T-Apache-2.0.txt). These components have been adapted for relocatable configuration, independent policy callbacks and local episode replay. [GR00T project](https://github.com/NVIDIA/Isaac-GR00T).
+- The accompanying trajectories and their GIFs are rendered simulator demonstrations. Licensing and suggested attribution for the contributors’ recordings are in the [data notice](examples/data/LICENSE.md). Install robot descriptions and scene assets through RoboTwin or their original distributors under the respective terms.
+- The kitchen pot visible in the Franka example is a PartNet-Mobility object distributed with RoboTwin. Credit to Xiang et al., *SAPIEN: A SimulAted Part-based Interactive ENvironment* (CVPR 2020). The original database has its own research and educational use terms. This repository includes rendered observations and motion data; obtain the 3D models directly from their distributors. See the [RoboTwin data card](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0) and [PartNet-Mobility terms](https://huggingface.co/datasets/sapien-sim/PartNetMobility).
+
+RoboTwin Cartesian Benchmark is an independent integration project.

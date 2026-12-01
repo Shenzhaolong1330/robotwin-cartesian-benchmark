@@ -1,0 +1,21 @@
+{
+  "task": "click_bell",
+  "seed": 800370000,
+  "instruction": "Click the top of the bell with the robot gripper.",
+  "stages": {
+    "expert_plan": true,
+    "recorded_expert": true,
+    "corrective": true,
+    "executed_replay": true
+  },
+  "raw_frames": 43,
+  "corrective_frames": 34,
+  "replay_steps": 34,
+  "status": "accepted",
+  "configuration": "dual-ur5-click-bell",
+  "config_sha256": "7333534ff24ec5ada3473b2cbe1124fd4a437a091f5c0e5b7b7f51ee72fece87",
+  "raw_episode": "raw/targets.hdf5",
+  "raw_sha256": "d8ea639f97d7b5322ba1b3f4b7163338dd6887d5b7df38cde8cf7052a71f3c79",
+  "episode": "episode.hdf5",
+  "sha256": "77b0bf5e40c96f3231cee5f6c42a0b53201d3b233edaa7bb96ac7512a9e0467d"
+}

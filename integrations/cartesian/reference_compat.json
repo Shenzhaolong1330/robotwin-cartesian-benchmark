@@ -1,0 +1,98 @@
+{
+  "body_files": {
+    "assets/embodiments/ARX-X5/X5A.urdf": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+    "assets/embodiments/ARX-X5/X5A_mplib.srdf": "31ed2c9c771d5199eba4e93b3576f032f2951ce3f5956bd8c2942e5474fef7c3",
+    "assets/embodiments/ARX-X5/collision_X5A.yml": "f5f196ad5fee4ffb8814a21325692dd33e462258abbaaff5a0484e3481e79543",
+    "assets/embodiments/ARX-X5/config.yml": "0687270bb70652fb80072acbded5f134da4e930463024c856dd4f45aa5f35d03",
+    "assets/embodiments/ARX-X5/curobo_tmp.yml": "5b7486ef2ff614c36748a4913399c59e806af02f45a8185d1794fb18ee6c6128",
+    "assets/embodiments/aloha-agilex/collision_aloha_left.yml": "19e21fbba8b6657ffc6d405ac53b277902ce118821b818aa77aad2e0b0d7f83d",
+    "assets/embodiments/aloha-agilex/collision_aloha_right.yml": "d22850769a5c28fec35434e12ffb597837853cb4dd916b74969e6e615faf5cdd",
+    "assets/embodiments/aloha-agilex/config.yml": "a4f043d2d4b44cca5ec47fb498a3194da3f87ff9530dcbfdcee1539a44423d57",
+    "assets/embodiments/aloha-agilex/curobo_left_tmp.yml": "5860346baf83c74da3dfacbc548f3165fe6caba5797fd28da158a618576556c8",
+    "assets/embodiments/aloha-agilex/curobo_right_tmp.yml": "bebc418e0bb02cc70a4cb124b9cda6c4c12ce27c5bdbf1b4153654d781fb62f8",
+    "assets/embodiments/aloha-agilex/srdf/arx5_description_isaac.srdf": "ee5669f617d1d4806998da3ab890bc487d0eba06692f4b5498ac3d5c5fccff66",
+    "assets/embodiments/aloha-agilex/urdf/arx5_description_isaac.urdf": "097c59fb19a7b482249c6097df8319586ea7cfd268c015516f103b289a7e761a",
+    "assets/embodiments/franka-panda/collision_franka.yml": "6e3e032a01cc0904b115d24953b2b55d0a91e79d6965b8f0bc224ad2591dec83",
+    "assets/embodiments/franka-panda/config.yml": "e9826ccd545276275a5a2759331429100c7383b371b62146462816bd48852d93",
+    "assets/embodiments/franka-panda/curobo_tmp.yml": "8cb3568cbcf75a661ba877db29b6e8191b9cd6106aba514c42b16a27b57cfb82",
+    "assets/embodiments/franka-panda/panda.srdf": "1bec75ff5ff599f6c368208149ba1a999d65230c0ff834228ecff5525ddc6224",
+    "assets/embodiments/franka-panda/panda.urdf": "be80276223ca90363197d4316230173815b5ea45b1733ac514eb572ff1db786f",
+    "assets/embodiments/piper/collision_piper.yml": "61b272ee694afeff9500a35a03ba7897b00e0a47d3fce704efbc8b0727ee7843",
+    "assets/embodiments/piper/config.yml": "9eaacf85af9b99c5cf4d907f84087d628644afd5d9f52a6c65f7ef94e3a500b9",
+    "assets/embodiments/piper/curobo_tmp.yml": "635fb098c64ab1e274039f19bf51a710ed4d2628ce819b989387f78277198067",
+    "assets/embodiments/piper/piper.srdf": "745e90d28fcccb9b0d8c712e086aadafee2ba06bde4d7e3349b6379910f969c6",
+    "assets/embodiments/piper/piper.urdf": "fa27856fc91f085877c4d022790372fe8d38f27000e7bc0c8bd091cc986c02c2",
+    "assets/embodiments/ur5-wsg/collision_wsg.yml": "43b61db45a53097e81e50a439ee14208228635c92c7cac02d12d06e315592962",
+    "assets/embodiments/ur5-wsg/config.yml": "97c8c88e6817031d0ae26e69ebc4f0de7eeb663250620c64d857022006fc71ea",
+    "assets/embodiments/ur5-wsg/curobo_tmp.yml": "d01d420a2e9fed3b707c38bb973a26a59a56b9eb2a8cdba319caa062d6f081d5",
+    "assets/embodiments/ur5-wsg/ur5.srdf": "4f5ac50d5fe8db8b40a17f64e198ce9358a1fb1f8415cda83ca249162aaf6a61",
+    "assets/embodiments/ur5-wsg/ur5_wsg_gripper.urdf": "3fb7a965dd5c2d04f9f6ffbda7a3c67d88fe1d7362bc6be1f57f3dbe4efe8cb4"
+  },
+  "methods": {
+    "envs/_base_task.py": {
+      "Base_Task.check_stable": "960ff1210fb1c08c2f54ef64751ad341ccaa3515eb7e89a771e4ef79a5ee2219",
+      "Base_Task.get_arm_pose": "6decb63e6c886b512b1766a83a019d784739869c3a193a705f19a6a7fd3c6eaa",
+      "Base_Task.get_gripper_actor_contact_position": "834bab0ae0426fb42f32814867e06c682fb90d0374649899a12434f96b7429a3",
+      "Base_Task.grasp_actor": "8f392a2c8f6a7d22d35872746f6adedf811eeed35bf04566d1fbe313f00de0cb",
+      "Base_Task.place_actor": "1112d0386c460708e00bb4e37859ca3e2644a23ef7afc20920f4be28933c5bb8"
+    },
+    "envs/beat_block_hammer.py": {
+      "beat_block_hammer.check_success": "a900a3814494f487ebe712a683ccca902eabdaf8fea8d40d2143f4722f0fd57a",
+      "beat_block_hammer.load_actors": "1c770bbfa1d7ffe880e170659b45a460ebe5a8f0b3ac3d6cfbb0ebf0f104c6be",
+      "beat_block_hammer.play_once": "e58a73fc351a5438a04d017695123572725922303816727b09ef732babe5bc00"
+    },
+    "envs/click_bell.py": {
+      "click_bell.check_success": "86f0e4e3a68a34bde44c0edfc1d138468fdd62110ba249338b5149fa38cc1acb",
+      "click_bell.load_actors": "e229e2ea322e9490879f2ab6e4c73936b14b536b9c25d3411ebb69820e6e38d1",
+      "click_bell.play_once": "c30b3ef1c1700720848ce8ee43937e9bec772b6f45a4d0d1291e85d4bb059fa3"
+    },
+    "envs/move_can_pot.py": {
+      "move_can_pot.check_success": "3b1a828245bf3f9093c4d055bd77ace658c3135fcf510eeed4d3d7d5e6d67494",
+      "move_can_pot.load_actors": "6f422acb5199c87337e3d1731cfb2d0e50548d45091f5ce18a04b87555e97c90",
+      "move_can_pot.play_once": "204b6fa01c867e4b9f09d708e8208aa7ea1de8dd3d7af125ca90e394d0587011"
+    },
+    "envs/move_playingcard_away.py": {
+      "move_playingcard_away.check_success": "563ccebaa3b15528b9f5f8825295a8c8366021b639d3b83775fe29b7254a0da0",
+      "move_playingcard_away.load_actors": "3f7b4b77508eea27d34ce1d213a5c0f7f7ccca13af48b04d87b0b0bc114dda4a",
+      "move_playingcard_away.play_once": "b9b237fff4e1ee1116c6eb7dad39e46744aebede0533383ade96193334801a77"
+    },
+    "envs/place_burger_fries.py": {
+      "place_burger_fries.check_success": "00b409f449669e90c1e00310755ccbea823fcac121e080ee64b6f29e573eb73c",
+      "place_burger_fries.load_actors": "ffb34ad182e517a79e9b5d699de62e19f2196e529cc486f3192c9ce966a55b11",
+      "place_burger_fries.play_once": "da69665c0928c7254cf555b29238dd96de0bfa8f5ff7566472cd7d239122b20e"
+    },
+    "envs/robot/planner.py": {
+      "MplibPlanner.__init__": "0ee7ec119748afd2d7f9e4f86009ef1ec7c71cd778681020347f5833494924ec"
+    },
+    "envs/robot/robot.py": {
+      "Robot._trans_endpose": "659f5a0732f53f45ffa800c7c52651f3e266ce90f487754e4acf625dd43e96c8",
+      "Robot.get_left_ee_pose": "d43e0d253b35cfa6893ce8f4c97b8f9f475ef78cb385d5a281faf8c21b27e355",
+      "Robot.get_left_gripper_val": "71191632744dac7a97b8457b10787b77cc2eede7a2774fe83e73abbd8a37a18e",
+      "Robot.get_right_ee_pose": "7b2e2e55ff878c8bc5603d7b07922d5648faa4197a7ec7ce47a03dd69617274c",
+      "Robot.get_right_gripper_val": "1eec9ebcbe8cf0481ea6cbdbe1786a9c7934582ac9318474b45ee72f46f4e3fb",
+      "Robot.init_joints": "fb45a577bd1743721c9ec08d0efdb5b09b501c42ec4cb7d86dc2ae033453a898",
+      "Robot.set_arm_joints": "405f31cb68aaf53440f9e2873259729852af38ca5b7dee4335033b5b31e042f5",
+      "Robot.set_gripper": "81619b8461a7793f0179f4d8523f6c9acf73bf2416f9cb6aa5c0e5cfd0a09b1d"
+    },
+    "envs/shake_bottle.py": {
+      "shake_bottle.check_success": "a24d92af7d5ab9d426356a5ea41d6e3cd34fb29391a0c5b1f880eeb971df94e5",
+      "shake_bottle.load_actors": "024278b6da4415cd8c786b3d12a6f46be4257d5bb710ece2065f86732426dcbb",
+      "shake_bottle.play_once": "865685a13413d032d0d95d05c6e9d0c3c3684070269b6055ec9153ef9b557b78"
+    },
+    "envs/stack_blocks_three.py": {
+      "stack_blocks_three.check_success": "422dfecc6a550dcbe595fcc17cb79b80d791192e3579d889fa2ab1e0485940f3",
+      "stack_blocks_three.load_actors": "f7bd720e63c40668a30d87c557c8eb6bece6fc647236c4469772bf1e9f061198",
+      "stack_blocks_three.play_once": "16203811a39629eac6a010feb45f99330517fc4b633d38f73ad60c6f5cb0bf6e"
+    }
+  },
+  "schema": 1,
+  "step_limits": {
+    "beat_block_hammer": 400,
+    "click_bell": 400,
+    "move_can_pot": 400,
+    "move_playingcard_away": 400,
+    "place_burger_fries": 500,
+    "shake_bottle": 700,
+    "stack_blocks_three": 1200
+  }
+}

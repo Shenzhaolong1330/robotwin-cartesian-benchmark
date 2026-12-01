@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotwin-cartesian-benchmark"
+version = "0.1.0"
+description = "Portable bimanual Cartesian data collection and policy interface for RoboTwin"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.8", "PyYAML>=6", "h5py>=3.7"]
+
+[project.optional-dependencies]
+images = ["opencv-python-headless>=4.6"]
+transport = ["pyzmq>=24", "msgpack>=1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+robotwin-bench = "robotwin_benchmark.cli:main"
+robotwin-collect = "robotwin_benchmark.collection:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
