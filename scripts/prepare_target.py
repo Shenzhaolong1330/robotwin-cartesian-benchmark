@@ -66,6 +66,32 @@ def patch_camera(root):
         subprocess.run(operation + ["--forward"], cwd=root, check=True)
 
 
+
+def patch_runtime(root):
+    base = root / "envs/_base_task.py"
+    source = base.read_text(encoding="utf-8")
+    default_denoiser = 'sapien.render.set_ray_tracing_denoiser("oidn")'
+    if source.count(default_denoiser) == 1:
+        source = source.replace(
+            default_denoiser,
+            'sapien.render.set_ray_tracing_denoiser(os.environ.get("ROBOTWIN_DENOISER", "oidn"))',
+        )
+        base.write_text(source, encoding="utf-8")
+
+    # Pass absolute model paths to SAPIEN for both mesh and URDF actors.
+    actors = root / "envs/utils/create_actor.py"
+    if actors.is_file():
+        source = actors.read_text(encoding="utf-8")
+        for expression in ('Path("assets/objects") / modelname',
+                           'Path("./assets/objects") / modelname',
+                           'Path("assets") / "objects" / modelname'):
+            source = source.replace(
+                f"modeldir = {expression}\n",
+                f"modeldir = ({expression}).resolve()\n",
+            )
+        actors.write_text(source, encoding="utf-8")
+
+
 def prepare(origin, output, extra, assets):
     for path in ("envs/_base_task.py", "envs/robot/robot.py", "envs/camera/camera.py", "task_config/_embodiment_config.yml"):
         if not (origin / path).is_file():
@@ -81,13 +107,14 @@ def prepare(origin, output, extra, assets):
         if (origin / "envs/curobo").exists():
             link(origin / "envs/curobo", work / "envs/curobo")
         shutil.copytree(origin / "task_config", work / "task_config")
-        for name in ("script", "description", "policy"):
+        for name in ("script", "scripts", "description", "policy"):
             if (origin / name).exists():
                 link(origin / name, work / name)
         robot_assets(assets or origin / "assets", work, output, extra)
         subprocess.run([sys.executable, str(KIT / "integrations/cartesian/install.py"),
                         "--robotwin-root", str(work), "--apply"], check=True)
         patch_camera(work)
+        patch_runtime(work)
         work.rename(output)
     print(output)
 

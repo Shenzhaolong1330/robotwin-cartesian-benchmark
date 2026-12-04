@@ -1,6 +1,6 @@
 # Connect a RoboTwin checkout
 
-Start with a Linux RoboTwin 2 checkout that can plan an expert trajectory and render head and wrist RGB images on your GPU. A tested runtime used Python 3.10, SAPIEN 3.0.0b1 and MPlib 0.2.1. Install the compatible cuRobo build, robot descriptions, textures and task objects using your [RoboTwin installation](https://github.com/RoboTwin-Platform/RoboTwin). Use the same interpreter for the adapter and the simulator.
+Start with a Linux RoboTwin 2 checkout that can plan an expert trajectory and render head and wrist RGB images. The verified source is [RoboTwin ae507381](https://github.com/RoboTwin-Platform/RoboTwin/commit/ae507381f7124a0332b60dbe3de8be62918cb035), using Python 3.10, SAPIEN 3.0.0b1, MPlib 0.2.1 and cuRobo 0.7.8. Use the same Python interpreter for the benchmark and simulator. Install the robot descriptions, textures and task objects from [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin). The preparation script expects the pinned checkout's task_config layout. Install the Linux patch utility before running it.
 
 ## Prepare a run directory
 
@@ -21,7 +21,7 @@ The optional compatibility report compares task predicates, planner helpers and 
 
 ## Verify your installation
 
-Choose one visible GPU, then replay the bundled bell episode:
+Choose one visible GPU and replay the bundled bell episode. If the headless driver cannot initialize OIDN, set ROBOTWIN_DENOISER=none before running the command.
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0

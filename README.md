@@ -1,8 +1,14 @@
-# RoboTwin Cartesian Benchmark
+<h1 align="center">RoboTwin Cartesian Benchmark</h1>
 
-A Cartesian control and data collection toolkit for bimanual manipulation in [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin). Plug in a policy that sees three RGB views and both end effectors, change the cameras or controller through YAML, and compare runs on the same scenes.
+<p align="center"><strong>Cartesian demonstrations for cross-embodiment robot learning</strong></p>
 
-[简体中文](README.zh-CN.md) · [Policy interface](docs/policy.md) · [Data and replay](docs/data.md) · [Environment variations](docs/variations.md)
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> · <a href="#read-a-demonstration-on-cpu">Quick start</a> · <a href="examples/data">Examples</a> · <a href="#real-robot-data-collection">Real-robot collection</a>
+</p>
+
+We built this benchmark to study how robot morphology and differences in dynamic response affect policy learning. It collects dual-arm demonstrations in RoboTwin using the Cartesian controller the policy will use at deployment. Reuse expert trajectories as references, check the resulting commands in a fresh scene, and study how different robots respond to the same action.
+
+## Demonstrations
 
 | Ring the bell · dual UR5 | Move the can beside the pot · dual Franka |
 |:---:|:---:|
@@ -11,13 +17,57 @@ A Cartesian control and data collection toolkit for bimanual manipulation in [Ro
 
 The GIFs show the **recorded demonstrations**. Each also passed an independent replay of its saved commands in a fresh scene. Both trajectories, their camera frames, configurations and acceptance records are included in [examples/data](examples/data).
 
-## Why replay comes first
+## Real-robot data collection
 
-**Teleoperation data should teach a policy how a particular robot responds to an action.** Suppose an operator asks a gripper to move down one centimetre to press a bell. Two robots can receive the same request yet differ in control latency, joint stiffness or contact response. In the next camera frame, one gripper may already have depressed the bell while the other is still approaching it. A policy that generates actions needs to learn this relationship between the current observation, the command and the subsequent observation for the embodiment it controls.
+> [!NOTE]
+> This simulator follows the same data-collection principle as our real-robot teleoperation setup. We pair the observation before a command with the requested end-effector motion and record the robot's response in subsequent observations. In RoboTwin, the scripted expert supplies the reference trajectory for this process. [Dual-arm teleoperation · X-embodiment](https://github.com/Shenzhaolong1330/dual_arm_teleop/tree/X-embodiment)
 
-This benchmark applies that principle with a simulated expert supplying the requests. At each control step the collector records the three camera views and measured end-effector state before the action, the requested action (`action`), and the command sent to the servo after delay, smoothing and other configured transformations (`observations/executed_action`). The following images and measured poses show how the robot responded. This keeps intent, controller input and physical motion distinguishable in the training data.
+## From a waypoint to an executable action
 
-**Independent replay is the acceptance test for action supervision.** The collector recreates the scene with the same embodiment, controller configuration and seed, then sends the saved servo commands in order. A bell demonstration enters the training set only if the task registers another successful press. If replay fails, the images may still help a learner recognize the task, but the action labels lack the evidence needed to teach the policy how to produce that outcome on this robot. The collector excludes the episode from action training. [Data and replay details](docs/data.md)
+Picture a ruler running down toward the bell. A higher reading means the gripper is closer to the bell. Suppose the original joint replay recorded the expert at **90 → 100 → 110 → 120 mm**. Now follow those waypoints with the Cartesian servo the policy will use. The numbers below are illustrative, with each request sent straight to the servo.
+
+1. **Read where the gripper ended up.** Starting at 90 mm, request +10 mm. In the bell setup, the joint drives have about 40 ms of simulation time to move the arm toward its target. If the gripper moves only 6 mm before the next reading, it is at **96 mm**, 4 mm behind the expert.
+2. **Copying the expert's displacement can compound the error.** The expert moves from 100 to 110 mm next. Copying that +10 mm displacement from our current position of 96 mm aims for **106 mm**. Even if the arm moves the full 10 mm, it is still 4 mm behind. If it moves only 6 mm again, the gap grows to **8 mm**.
+3. **Measure again before issuing the next command.** Starting at 96 mm, the collector requests **+14 mm** to reach the expert's next waypoint at 110 mm. If the following observation reads 104 mm, the **actual movement was 104 − 96 = 8 mm**. With 120 mm as the next waypoint, the collector requests +16 mm from 104 mm. That includes the expert's next 10 mm plus the 6 mm we still need to make up.
+
+### The control loop during collection
+
+```mermaid
+flowchart TD
+    R["Expert's next absolute EE pose"] --> E["Compute delta from current EE pose"]
+    E -->|"action · requested delta"| C["Command processing: scale, delay, smooth"]
+    C -->|"executed_action · servo input"| S["Fixed-step servo: limits and local IK"]
+    S -->|"Joint drive targets"| P["RoboTwin physics: robot drives and object contact"]
+    P --> O["Next observation: RGB and measured EE pose"]
+    O -.->|"Feedback for the next command"| E
+
+    classDef reference fill:#e8f2ff,stroke:#4a79ba,color:#142c4a
+    classDef control fill:#fff2dd,stroke:#a56523,color:#422706
+    classDef feedback fill:#e5f6ef,stroke:#42816a,color:#153d32
+    class R,E reference
+    class C,S control
+    class P,O feedback
+```
+
+Each HDF5 row stores the observation before the command, the requested action (`action`), and the processed command sent to the servo (`observations/executed_action`). The next observation shows how the robot moved. The policy learns to predict the request from its observations. For replay, the collector rebuilds the scene with the same robot, settings, and seed, then sends the stored servo inputs directly. It accepts the demonstration if the task succeeds again. [Data and replay details](docs/data.md)
+
+## How this differs from upstream RoboTwin
+
+| Control path | Where the action label comes from | What execution does |
+|---|---|---|
+| **Upstream joint (`qpos`)** | The next sampled joint position targets from the expert's drives. | Times the joint trajectory and executes it on the selected embodiment. |
+| **Upstream absolute EE (`ee`)** | The next sampled **achieved** end-effector pose, used as an absolute target. | Plans a joint trajectory to each absolute pose. Command duration in simulation follows the planned trajectory. |
+| **This benchmark (`ee_delta_servo`)** | A new command computed from the **live pose in the collection rollout** to the expert's next waypoint. | Tracks the target within a configured physics-step budget. The commanded input is saved and tested in a fresh replay. |
+
+The upstream collector verifies the cached expert joint path. Its dataset can provide either joint or EE labels from that recording. This benchmark uses the EE samples as waypoints and collects an additional rollout under the same Cartesian controller used for policy evaluation. [Upstream collection](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/scripts/collect_data.py#L268-L294) · [Upstream label export](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/envs/utils/pkl2hdf5.py#L147-L171)
+
+## When to use this toolkit
+
+- **Train one policy on demonstrations from several robots.** Each arm uses the same world-frame action format: three translation components, a three-component rotation vector, and an absolute gripper target. Both arms together use 14 values, so UR5 and Franka demonstrations can share the same action interface even though their joint layouts differ. [Action conventions](docs/policy.md)
+- **Collect demonstrations for the controller you will deploy.** If the original data tells you where the expert's hands went and your policy will output fixed-rate pose increments, use those poses as waypoints. Run them through the deployment servo, record its inputs and the corresponding observations, and check task completion in a fresh replay.
+- **Study how controller settings affect behavior.** Hold the scene and action sequence fixed while varying control rate, command delay, or smoothing. Two robots can receive the same “move down 10 mm” command and end the step at different positions because of their drives, inertia, and contact with the object. The observations before and after each command carry information about those dynamics under the chosen control settings. [Controller and scene settings](docs/variations.md)
+
+The bundled demonstrations verify collection and task-level replay on dual UR5 and dual Franka setups. The benefits of joint training and transfer across embodiments need to be measured with trained policies.
 
 ## Read a demonstration on CPU
 
